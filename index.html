@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>bubu.com</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        html, body {
+            width: 100%;
+            height: 100%;
+            background-color: #000;
+            overflow: hidden;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        video {
+            width: 100vw;
+            height: 100vh;
+            object-fit: contain;
+        }
+        #unmute-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            color: #fff;
+            display: none;
+            justify-content: center;
+            align-items: center;
+            font-family: system-ui, -apple-system, sans-serif;
+            font-size: 1.5rem;
+            cursor: pointer;
+            z-index: 10;
+        }
+    </style>
+</head>
+<body>
+    <video id="bubu-video" src="bubu edit.mp4" autoplay loop playsinline></video>
+    <div id="unmute-overlay">Click anywhere for sound</div>
+
+    <script>
+        const video = document.getElementById('bubu-video');
+        const overlay = document.getElementById('unmute-overlay');
+
+        // Attempt to play with sound immediately
+        video.play().catch(() => {
+            // Modern browsers block unmuted autoplay until user interaction.
+            // Fall back to muted autoplay and show a click-to-unmute overlay.
+            video.muted = true;
+            video.play();
+            overlay.style.display = 'flex';
+        });
+
+        overlay.addEventListener('click', () => {
+            video.muted = false;
+            video.play();
+            overlay.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
